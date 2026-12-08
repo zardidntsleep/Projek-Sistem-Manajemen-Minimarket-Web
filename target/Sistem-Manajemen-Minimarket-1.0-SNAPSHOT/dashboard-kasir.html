@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Kasir - Minimarket</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">MINIMARKET</div>
+
+        <div class="profile-card">
+            <div class="profile-avatar">S</div>
+            <div class="profile-detail">
+                <h3>Sinta</h3>
+                <span class="role">KASIR</span>
+            </div>
+        </div>
+
+        <div class="profile-info">
+            <h4>PROFIL PENGGUNA</h4>
+
+            <div class="info-item">
+                <span>ID Pengguna</span>
+                <span>K001</span>
+            </div>
+
+            <div class="info-item">
+                <span>Nama</span>
+                <span>Sinta</span>
+            </div>
+
+            <div class="info-item">
+                <span>Username</span>
+                <span>kasir</span>
+            </div>
+        </div>
+
+        <a href="logout" class="logout-button">Logout</a>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Dashboard</h1>
+            <span>Kasir Panel</span>
+        </header>
+
+        <section class="welcome">
+            <h2>Selamat Datang, Sinta!</h2>
+            <p>
+                Selamat datang di Sistem Manajemen Minimarket.
+                <br>
+                Silakan pilih menu untuk mulai melayani transaksi minimarket.
+            </p>
+        </section>
+
+        <section class="menu-section">
+
+            <h2 class="section-title">Menu Utama</h2>
+
+            <div class="menu-list kasir-menu">
+
+                <div class="menu-card">
+                    <h3>Lihat Produk</h3>
+                    <p>
+                        Lihat daftar produk minimarket beserta
+                        informasi harga dan stok produk.
+                    </p>
+                    <a href="data-produk.html">Buka Menu</a>
+                </div>
+
+                <div class="menu-card">
+                    <h3>Kelola Pelanggan</h3>
+                    <p>
+                        Tampilkan daftar pelanggan dan tambahkan
+                        data pelanggan baru beserta informasi member.
+                    </p>
+                    <a href="data-pelanggan.html">Buka Menu</a>
+                </div>
+
+                <div class="menu-card">
+                    <h3>Lakukan Transaksi</h3>
+                    <p>
+                        Pilih pelanggan, tambahkan produk yang dibeli,
+                        hitung total pembayaran, dan proses pembayaran
+                        menggunakan Tunai atau QRIS.
+                    </p>
+                    <a href="transaksi.html">Buka Menu</a>
+                </div>
+
+                <div class="menu-card">
+                    <h3>Cetak Nota</h3>
+                    <p>
+                        Lihat dan cetak nota dari transaksi yang
+                        telah berhasil dilakukan.
+                    </p>
+                    <a href="transaksi.html">Buka Menu</a>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="footer">
+            Sistem Manajemen Minimarket
+        </footer>
+
+    </main>
+
+</body>
+</html>

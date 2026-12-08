@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data Produk - Minimarket</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            background: #F7F5DD;
+            color: #49343B;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 270px;
+            min-height: 100vh;
+            background: #DF2B6D;
+            color: white;
+            padding: 30px 22px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 35px;
+        }
+
+        /* PROFIL KASIR */
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .profile-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #F5D2FF;
+            color: #DF2B6D;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .profile-detail h3 {
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .profile-detail p {
+            font-size: 11px;
+            opacity: 0.85;
+        }
+
+        /* MENU NAVIGASI */
+        .menu {
+            margin-top: 30px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            opacity: 0.75;
+            margin-bottom: 15px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            border-radius: 9px;
+            transition: 0.2s;
+        }
+
+        .menu a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .menu a.active {
+            background: #F5D2FF;
+            color: #DF2B6D;
+            font-weight: 600;
+        }
+
+        /* KONTEN UTAMA */
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: #DF2B6D;
+            font-size: 25px;
+        }
+
+        .topbar span {
+            color: #876D77;
+            font-size: 13px;
+        }
+
+        /* WELCOME */
+        .welcome {
+            background: linear-gradient(120deg, #F5D2FF, #E197A6);
+            padding: 25px 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* DAFTAR PRODUK */
+        .content-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #F5D2FF;
+        }
+
+        .content-header {
+            margin-bottom: 22px;
+        }
+
+        .content-header h2 {
+            font-size: 18px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th {
+            background: #F5D2FF;
+            color: #49343B;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 14px 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #F1E7EC;
+            font-size: 12px;
+        }
+
+        .footer {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #E197A6;
+            color: #876D77;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+            }
+
+            .logo {
+                margin-bottom: 25px;
+            }
+
+            .menu {
+                margin-top: 20px;
+            }
+
+            .main {
+                padding: 22px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR KASIR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            MINIMARKET
+        </div>
+
+        <!-- PROFIL -->
+        <div class="profile">
+
+            <div class="profile-avatar">
+                S
+            </div>
+
+            <div class="profile-detail">
+                <h3>Sinta</h3>
+                <p>Kasir · K001</p>
+            </div>
+
+        </div>
+
+        <!-- MENU -->
+        <nav class="menu">
+
+            <div class="menu-title">
+                MENU KASIR
+            </div>
+
+            <a href="dashboard-kasir.html">
+                Dashboard
+            </a>
+
+            <a href="data-produk.html" class="active">
+                Data Produk
+            </a>
+
+            <a href="data-pelanggan.html">
+                Data Pelanggan
+            </a>
+
+            <a href="transaksi.html">
+                Transaksi
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <h1>Data Produk</h1>
+
+            <span>Kasir Panel</span>
+
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome">
+
+            <h2>Informasi Produk</h2>
+
+            <p>
+                Halaman ini digunakan untuk melihat daftar produk
+                minimarket beserta harga dan stok yang tersedia.
+            </p>
+
+        </section>
+
+        <!-- TABEL PRODUK -->
+        <section class="content-card">
+
+            <div class="content-header">
+
+                <h2>Daftar Produk</h2>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>ID Produk</th>
+                            <th>Nama Produk</th>
+                            <th>Harga</th>
+                            <th>Stok</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td colspan="5" style="text-align:center; padding:25px;">
+                                Data produk akan ditampilkan setelah
+                                terhubung dengan backend Java.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            Sistem Manajemen Minimarket
+        </footer>
+
+    </main>
+
+    <script src="js/data-produk.js"></script>
+</body>
+</html>

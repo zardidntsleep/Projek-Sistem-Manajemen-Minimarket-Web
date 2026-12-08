@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Produk - Minimarket Mikasa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            background: #F7F5DD;
+            color: #49343B;
+        }
+
+        .sidebar {
+            width: 270px;
+            min-height: 100vh;
+            background: #DF2B6D;
+            color: white;
+            padding: 30px 22px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 35px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,.3);
+        }
+
+        .profile-avatar {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 50%;
+            background: #F5D2FF;
+            color: #DF2B6D;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .profile-detail h3 {
+            font-size: 14px;
+        }
+
+        .profile-detail p {
+            font-size: 11px;
+            opacity: .85;
+        }
+
+        .menu {
+            margin-top: 30px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            opacity: .75;
+            margin-bottom: 15px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            border-radius: 9px;
+            transition: .2s;
+        }
+
+        .menu a:hover {
+            background: rgba(255,255,255,.15);
+        }
+
+        .menu a.active {
+            background: #F5D2FF;
+            color: #DF2B6D;
+            font-weight: 600;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: #DF2B6D;
+            font-size: 25px;
+        }
+
+        .topbar span {
+            color: #876D77;
+            font-size: 13px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #F5D2FF, #E197A6);
+            padding: 25px 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .content-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #F5D2FF;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .content-header h2 {
+            font-size: 18px;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .add-button, .save-button {
+            background: #DF2B6D;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 18px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .add-button:hover, .save-button:hover {
+            background: #C91F5D;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            background: #F5D2FF;
+            color: #49343B;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 14px 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #F1E7EC;
+            font-size: 12px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons button {
+            border: none;
+            padding: 8px 10px;
+            border-radius: 7px;
+            font-size: 10px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .edit-button {
+            background: #F5D2FF;
+            color: #49343B;
+        }
+
+        .stock-button {
+            background: #E197A6;
+            color: white;
+        }
+
+        .delete-button {
+            background: #DF2B6D;
+            color: white;
+        }
+
+        .footer {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #E197A6;
+            color: #876D77;
+            font-size: 12px;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(50,25,40,.45);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 15px 50px rgba(0,0,0,.15);
+            animation: muncul .2s ease;
+        }
+
+        @keyframes muncul {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .modal-header h2 {
+            color: #DF2B6D;
+            font-size: 19px;
+        }
+
+        .close-button {
+            border: none;
+            background: transparent;
+            color: #876D77;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .modal-description {
+            font-size: 12px;
+            color: #876D77;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E8C9D8;
+            border-radius: 9px;
+            background: white;
+            color: #49343B;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #DF2B6D;
+            box-shadow: 0 0 0 3px rgba(223,43,109,.1);
+        }
+
+        .field-error {
+            color: #C91F5D;
+            font-size: 11px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .modal-message {
+            display: none;
+            padding: 12px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .modal-message.error {
+            display: block;
+            background: #FFF0F3;
+            color: #C91F5D;
+        }
+
+        .modal-message.success {
+            display: block;
+            background: #EDF9F0;
+            color: #26753B;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .cancel-button {
+            border: 1px solid #E8C9D8;
+            background: white;
+            color: #876D77;
+            border-radius: 9px;
+            padding: 10px 17px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .danger-button {
+            background: #C91F5D;
+        }
+
+        .danger-button:hover {
+            background: #A9164B;
+        }
+
+        /* NOTIFIKASI */
+        .toast {
+            position: fixed;
+            top: 22px;
+            right: 22px;
+            max-width: 350px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 11px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.13);
+            font-size: 12px;
+            z-index: 2000;
+            display: none;
+            border-left: 5px solid #26753B;
+        }
+
+        .toast.error {
+            border-left-color: #DF2B6D;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 30px;
+            color: #876D77;
+        }
+
+        .footer {
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+            }
+
+            .logo {
+                margin-bottom: 25px;
+            }
+
+            .menu {
+                margin-top: 20px;
+            }
+
+            .main {
+                padding: 22px;
+            }
+
+            .topbar, .content-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">MINIMARKET</div>
+
+    <div class="profile">
+        <div class="profile-avatar">A</div>
+        <div class="profile-detail">
+            <h3>Admin Utama</h3>
+            <p>Administrator · A001</p>
+        </div>
+    </div>
+
+    <nav class="menu">
+        <div class="menu-title">MENU ADMIN</div>
+
+        <a href="dashboard-admin.html">Dashboard</a>
+        <a href="manajemen-produk.html" class="active">Manajemen Produk</a>
+        <a href="laporan-penjualan.html">Laporan Penjualan</a>
+    </nav>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <h1>Manajemen Produk</h1>
+        <span>Admin Panel</span>
+    </header>
+
+    <section class="welcome">
+        <h2>Pengelolaan Produk</h2>
+        <p>
+            Kelola data produk minimarket melalui halaman ini.
+            Kamu dapat menambah produk, mengubah harga,
+            menambah stok, dan menghapus produk.
+        </p>
+    </section>
+
+    <section class="content-card">
+
+        <div class="content-header">
+            <h2>Daftar Produk</h2>
+
+            <button class="add-button" type="button"
+                    onclick="bukaTambah()">
+                + Tambah Produk
+            </button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>ID Produk</th>
+                        <th>Nama Produk</th>
+                        <th>Kategori</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelProduk">
+                    <tr>
+                        <td colspan="7" class="empty-row">
+                            Memuat data produk...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        Sistem Manajemen Minimarket
+    </footer>
+
+</main>
+
+<!-- MODAL TAMBAH PRODUK -->
+<div class="modal-overlay" id="modalTambah">
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2>Tambah Produk Baru</h2>
+            <button class="close-button" type="button"
+                    onclick="tutupModal('modalTambah')">×</button>
+        </div>
+
+        <p class="modal-description">
+            Masukkan informasi produk yang ingin ditambahkan.
+        </p>
+
+        <form id="formTambah">
+
+            <div class="form-group">
+                <label for="kode">Kode Produk</label>
+                <input id="kode" name="kode" required
+                       placeholder="Contoh: P003">
+            </div>
+
+            <div class="form-group">
+                <label for="nama">Nama Produk</label>
+                <input id="nama" name="nama" required
+                       placeholder="Masukkan nama produk">
+            </div>
+
+            <div class="form-group">
+                <label for="kategori">Kategori</label>
+                <select id="kategori" name="kategori" required>
+                    <option value="">-- Pilih Kategori --</option>
+                    <option value="Makanan">Makanan</option>
+                    <option value="Minuman">Minuman</option>
+                    <option value="Snack">Snack</option>
+                    <option value="Perawatan">Perawatan</option>
+                    <option value="Kebutuhan Rumah Tangga">Kebutuhan Rumah Tangga</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="harga">Harga (Rp)</label>
+                <input type="number" id="harga" name="harga"
+                       min="1" step="1" required
+                       placeholder="Contoh: 10000">
+            </div>
+
+            <div class="form-group">
+                <label for="stok">Stok Awal</label>
+                <input type="number" id="stok" name="stok"
+                       min="0" step="1" required
+                       placeholder="Contoh: 20">
+            </div>
+
+            <div class="modal-message" id="pesanTambah"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-button"
+                        onclick="tutupModal('modalTambah')">
+                    Batal
+                </button>
+
+                <button type="submit" class="save-button"
+                        id="simpanTambah">
+                    Simpan Produk
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- MODAL AKSI PRODUK -->
+<div class="modal-overlay" id="modalAksi">
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2 id="judulAksi">Ubah Produk</h2>
+            <button class="close-button" type="button"
+                    onclick="tutupModal('modalAksi')">×</button>
+        </div>
+
+        <p class="modal-description" id="deskripsiAksi"></p>
+
+        <form id="formAksi">
+
+            <div class="form-group" id="inputAksiGroup">
+                <label id="labelAksi" for="nilaiAksi">Nilai Baru</label>
+                <input type="number" id="nilaiAksi"
+                       required min="1" step="1">
+            </div>
+
+            <div class="modal-message" id="pesanAksi"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-button"
+                        onclick="tutupModal('modalAksi')">
+                    Batal
+                </button>
+
+                <button type="submit" class="save-button"
+                        id="tombolAksi">
+                    Simpan
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+const API_URL = "produk";
+
+let aksiSekarang = "";
+let kodeProdukAksi = "";
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+function formatRupiah(nilai) {
+    return "Rp " + Number(nilai).toLocaleString("id-ID");
+}
+
+function tampilkanNotice(pesan, tipe = "success") {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = pesan;
+    toast.className = "toast show " + (tipe === "error" ? "error" : "");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3500);
+}
+
+function bukaModal(id) {
+    document.getElementById(id).classList.add("show");
+}
+
+function tutupModal(id) {
+    document.getElementById(id).classList.remove("show");
+
+    const form = document.querySelector("#" + id + " form");
+    if (form) form.reset();
+
+    const pesan = document.querySelector("#" + id + " .modal-message");
+    if (pesan) {
+        pesan.className = "modal-message";
+        pesan.textContent = "";
+    }
+}
+
+async function kirimData(data) {
+    const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+        },
+        body: new URLSearchParams(data)
+    });
+
+    const hasil = await response.json();
+
+    if (!response.ok || !hasil.success) {
+        throw new Error(hasil.message || "Terjadi kesalahan.");
+    }
+
+    return hasil.message;
+}
+
+async function muatProduk() {
+    const tabel = document.getElementById("tabelProduk");
+
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Gagal mengambil data produk.");
+        }
+
+        const produk = await response.json();
+
+        tabel.innerHTML = "";
+
+        if (produk.length === 0) {
+            tabel.innerHTML = `
+                <tr>
+                    <td colspan="7" class="empty-row">
+                        Belum ada data produk.
+                    </td>
+                </tr>`;
+            return;
+        }
+
+        produk.forEach((p, index) => {
+            const kode = escapeHTML(p.kode);
+
+            tabel.innerHTML += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${kode}</td>
+                    <td>${escapeHTML(p.nama)}</td>
+                    <td>${escapeHTML(p.kategori)}</td>
+                    <td>${formatRupiah(p.harga)}</td>
+                    <td>${p.stok}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="edit-button"
+                                onclick="bukaAksi('ubahHarga', '${kode}')">
+                                Ubah Harga
+                            </button>
+
+                            <button class="stock-button"
+                                onclick="bukaAksi('tambahStok', '${kode}')">
+                                Tambah Stok
+                            </button>
+
+                            <button class="delete-button"
+                                onclick="bukaAksi('hapus', '${kode}')">
+                                Hapus
+                            </button>
+                        </div>
+                    </td>
+                </tr>`;
+        });
+
+    } catch (error) {
+        tabel.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty-row">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>`;
+    }
+}
+
+function bukaTambah() {
+    document.getElementById("formTambah").reset();
+    document.getElementById("pesanTambah").className = "modal-message";
+    document.getElementById("pesanTambah").textContent = "";
+    bukaModal("modalTambah");
+}
+
+document.getElementById("formTambah")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const tombol = document.getElementById("simpanTambah");
+    const pesan = document.getElementById("pesanTambah");
+
+    const data = {
+        aksi: "tambah",
+        kode: document.getElementById("kode").value.trim(),
+        nama: document.getElementById("nama").value.trim(),
+        kategori: document.getElementById("kategori").value,
+        harga: document.getElementById("harga").value,
+        stok: document.getElementById("stok").value
+    };
+
+    if (!data.kode || !data.nama || !data.kategori ||
+        Number(data.harga) <= 0 ||
+        !Number.isInteger(Number(data.stok)) ||
+        Number(data.stok) < 0) {
+
+        pesan.textContent = "Periksa kembali seluruh data produk.";
+        pesan.className = "modal-message error";
+        return;
+    }
+
+    tombol.disabled = true;
+    tombol.textContent = "Menyimpan...";
+
+    try {
+        const hasil = await kirimData(data);
+
+        tutupModal("modalTambah");
+        tampilkanNotice(hasil);
+        await muatProduk();
+
+    } catch (error) {
+        pesan.textContent = error.message;
+        pesan.className = "modal-message error";
+
+    } finally {
+        tombol.disabled = false;
+        tombol.textContent = "Simpan Produk";
+    }
+});
+
+function bukaAksi(aksi, kode) {
+
+    aksiSekarang = aksi;
+    kodeProdukAksi = kode;
+
+    const judul = document.getElementById("judulAksi");
+    const deskripsi = document.getElementById("deskripsiAksi");
+    const label = document.getElementById("labelAksi");
+    const input = document.getElementById("nilaiAksi");
+    const group = document.getElementById("inputAksiGroup");
+    const tombol = document.getElementById("tombolAksi");
+    const pesan = document.getElementById("pesanAksi");
+
+    document.getElementById("formAksi").reset();
+
+    pesan.className = "modal-message";
+    pesan.textContent = "";
+
+    input.required = true;
+    input.min = "1";
+    input.step = "1";
+
+    group.style.display = "block";
+
+    tombol.className = "save-button";
+
+    if (aksi === "ubahHarga") {
+        judul.textContent = "Ubah Harga Produk";
+        deskripsi.textContent =
+            "Masukkan harga baru untuk produk " + kode + ".";
+        label.textContent = "Harga Baru (Rp)";
+        input.placeholder = "Contoh: 10000";
+        tombol.textContent = "Simpan Harga";
+    }
+
+    if (aksi === "tambahStok") {
+        judul.textContent = "Tambah Stok Produk";
+        deskripsi.textContent =
+            "Masukkan jumlah stok tambahan untuk produk " + kode + ".";
+        label.textContent = "Jumlah Stok";
+        input.placeholder = "Contoh: 20";
+        tombol.textContent = "Tambah Stok";
+    }
+
+    if (aksi === "hapus") {
+        judul.textContent = "Hapus Produk";
+        deskripsi.textContent =
+            "Apakah kamu yakin ingin menghapus produk " + kode + "?";
+
+        group.style.display = "none";
+        input.required = false;
+
+        tombol.textContent = "Ya, Hapus";
+        tombol.classList.add("danger-button");
+    }
+
+    bukaModal("modalAksi");
+}
+
+document.getElementById("formAksi")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const tombol = document.getElementById("tombolAksi");
+    const pesan = document.getElementById("pesanAksi");
+
+    const data = {
+        aksi: aksiSekarang,
+        kode: kodeProdukAksi
+    };
+
+    if (aksiSekarang === "ubahHarga") {
+        data.harga = document.getElementById("nilaiAksi").value;
+
+        if (!data.harga || Number(data.harga) <= 0) {
+            pesan.textContent = "Harga harus lebih dari nol.";
+            pesan.className = "modal-message error";
+            return;
+        }
+    }
+
+    if (aksiSekarang === "tambahStok") {
+        data.jumlah = document.getElementById("nilaiAksi").value;
+
+        if (!data.jumlah ||
+            !Number.isInteger(Number(data.jumlah)) ||
+            Number(data.jumlah) <= 0) {
+
+            pesan.textContent = "Jumlah stok harus bilangan bulat positif.";
+            pesan.className = "modal-message error";
+            return;
+        }
+    }
+
+    tombol.disabled = true;
+    tombol.textContent = "Memproses...";
+
+    try {
+        const hasil = await kirimData(data);
+
+        tutupModal("modalAksi");
+        tampilkanNotice(hasil);
+        await muatProduk();
+
+    } catch (error) {
+        pesan.textContent = error.message;
+        pesan.className = "modal-message error";
+
+    } finally {
+        tombol.disabled = false;
+
+        if (aksiSekarang === "ubahHarga") {
+            tombol.textContent = "Simpan Harga";
+        } else if (aksiSekarang === "tambahStok") {
+            tombol.textContent = "Tambah Stok";
+        } else {
+            tombol.textContent = "Ya, Hapus";
+        }
+    }
+});
+
+// Tutup modal jika area luar diklik
+document.querySelectorAll(".modal-overlay").forEach(modal => {
+    modal.addEventListener("click", function(event) {
+        if (event.target === modal) {
+            tutupModal(modal.id);
+        }
+    });
+});
+
+// Muat produk saat halaman dibuka
+muatProduk();
+
+</script>
+
+</body>
+</html>

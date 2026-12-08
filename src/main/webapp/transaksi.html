@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi - Minimarket</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            background: #F7F5DD;
+            color: #49343B;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 270px;
+            min-height: 100vh;
+            background: #DF2B6D;
+            color: white;
+            padding: 30px 22px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 35px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .profile-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #F5D2FF;
+            color: #DF2B6D;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .profile-detail h3 {
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .profile-detail p {
+            font-size: 11px;
+            opacity: 0.85;
+        }
+
+        /* MENU */
+        .menu {
+            margin-top: 30px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            opacity: 0.75;
+            margin-bottom: 15px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            border-radius: 9px;
+            transition: 0.2s;
+        }
+
+        .menu a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .menu a.active {
+            background: #F5D2FF;
+            color: #DF2B6D;
+            font-weight: 600;
+        }
+
+        /* MAIN */
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: #DF2B6D;
+            font-size: 25px;
+        }
+
+        .topbar span {
+            color: #876D77;
+            font-size: 13px;
+        }
+
+        /* WELCOME */
+        .welcome {
+            background: linear-gradient(120deg, #F5D2FF, #E197A6);
+            padding: 25px 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* CARD */
+        .content-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #F5D2FF;
+            margin-bottom: 25px;
+        }
+
+        .content-card h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        /* FORM */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid #E8D5DF;
+            border-radius: 8px;
+            outline: none;
+            font-size: 12px;
+            background: white;
+            color: #49343B;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #DF2B6D;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        /* BUTTON */
+        .primary-button {
+            background: #DF2B6D;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 20px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .primary-button:hover {
+            background: #E197A6;
+            color: #49343B;
+        }
+
+        .payment-note {
+            font-size: 11px;
+            color: #876D77;
+            margin-top: 10px;
+            line-height: 1.7;
+        }
+
+        /* TABEL UMUM */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 550px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #F5D2FF;
+            color: #49343B;
+            font-size: 12px;
+            padding: 14px 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #F1E7EC;
+            font-size: 12px;
+        }
+
+        .empty-data {
+            text-align: center;
+            padding: 25px;
+            color: #876D77;
+        }
+
+        /* RINGKASAN */
+        .summary {
+            max-width: 450px;
+            margin-left: auto;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            font-size: 13px;
+            padding: 10px 0;
+            border-bottom: 1px solid #F1E7EC;
+        }
+
+        .summary-row.total {
+            color: #DF2B6D;
+            font-weight: 700;
+            font-size: 16px;
+            border-bottom: none;
+            margin-top: 5px;
+        }
+
+        /* PEMBAYARAN */
+        .payment-method {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .payment-method label {
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .payment-method input {
+            accent-color: #DF2B6D;
+            margin-right: 5px;
+        }
+
+        /* NOTA */
+        .receipt {
+            width: 100%;
+            max-width: 380px;
+            margin: auto;
+            padding: 25px;
+            background: white;
+            color: #222;
+            border: 1px solid #DDD;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .receipt-header {
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #999;
+            margin-bottom: 15px;
+        }
+
+        .receipt-header h3 {
+            color: #222;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .receipt-header p {
+            font-size: 11px;
+            color: #555;
+        }
+
+        .receipt-info {
+            margin-bottom: 15px;
+        }
+
+        .receipt-info div {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 11px;
+            margin-bottom: 7px;
+        }
+
+        /* TABEL NOTA - FIX */
+        .receipt .receipt-table {
+            display: table;
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        .receipt .receipt-table th,
+        .receipt .receipt-table td {
+            min-width: 0;
+            padding: 8px 3px;
+            font-size: 10px;
+            color: #222;
+            background: white;
+            border-bottom: 1px dashed #AAA;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .receipt .receipt-table th:nth-child(1),
+        .receipt .receipt-table td:nth-child(1) {
+            width: 45%;
+            text-align: left;
+        }
+
+        .receipt .receipt-table th:nth-child(2),
+        .receipt .receipt-table td:nth-child(2) {
+            width: 15%;
+            text-align: center;
+        }
+
+        .receipt .receipt-table th:nth-child(3),
+        .receipt .receipt-table td:nth-child(3) {
+            width: 40%;
+            text-align: right;
+        }
+
+        .receipt-total {
+            border-top: 1px dashed #999;
+            padding-top: 12px;
+        }
+
+        .receipt-total div {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .receipt-total .grand-total {
+            font-size: 13px;
+            font-weight: 700;
+            color: #222;
+            border-top: 1px dashed #999;
+            padding-top: 10px;
+        }
+
+        .receipt-footer {
+            text-align: center;
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px dashed #999;
+            font-size: 10px;
+            color: #555;
+        }
+
+        .print-button {
+            display: block;
+            margin: 20px auto 0;
+            background: #DF2B6D;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 22px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .print-button:hover {
+            background: #E197A6;
+            color: #49343B;
+        }
+
+        /* FOOTER */
+        .footer {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #E197A6;
+            color: #876D77;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+            }
+
+            .logo {
+                margin-bottom: 25px;
+            }
+
+            .menu {
+                margin-top: 20px;
+            }
+
+            .main {
+                padding: 22px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+
+        /* Tombol aksi konsisten */
+        .action-button, .primary-button, .print-button, #batalPelanggan, #transaksiNoticeClose {
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            border: 0; border-radius: 9px; padding: 10px 16px; min-height: 38px;
+            background: #DF2B6D; color: #fff; font: 500 12px 'Poppins', sans-serif;
+            cursor: pointer; transition: .18s ease; text-decoration: none;
+        }
+        .action-button:hover, .primary-button:hover, .print-button:hover, #batalPelanggan:hover, #transaksiNoticeClose:hover {
+            background: #bd1f59; color: #fff; transform: translateY(-1px);
+        }
+        .action-button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+        .delete-button { background: #f6e5ec; color: #a92350; }
+        .delete-button:hover { background: #f1cfdd; color: #8f1942; }
+        .notice-overlay { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; background: #24151dcc; }
+        .notice-dialog { width: min(420px, 100%); padding: 26px; border-radius: 16px; background: #fff; box-shadow: 0 18px 55px #24151d35; }
+        .notice-dialog p { margin: 0 0 20px; line-height: 1.7; }
+        @media print {
+            @page { size: auto; margin: 12mm; }
+            body { display: block !important; min-height: 0 !important; background: #fff !important; }
+            body * { visibility: hidden !important; }
+            .receipt-card, .receipt-card * { visibility: visible !important; }
+            .receipt-card { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; }
+            .receipt-card > h2, .print-button, .footer { display: none !important; }
+            .receipt { width: 80mm !important; max-width: 80mm !important; margin: 0 auto !important; border: 0 !important; padding: 0 !important; }
+        }
+
+        /* Layout revisi: ringkasan dan pembayaran dalam satu kartu */
+        .checkout-card {
+            padding: 26px;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 30px;
+            align-items: start;
+        }
+
+        .payment-column {
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+        }
+
+        .payment-column h2 {
+            margin-bottom: 20px;
+        }
+
+        .summary-column .summary {
+            max-width: none;
+            width: 100%;
+            margin: 0;
+        }
+
+        .method-column .payment-method {
+            margin: 0 0 22px;
+        }
+
+        .method-column .form-group {
+            margin-bottom: 16px;
+        }
+
+        .receipt-actions {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-top: 22px;
+        }
+
+        .receipt-actions .print-button {
+            margin: 0 auto;
+        }
+
+        @media (max-width: 850px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .payment-column + .payment-column {
+                padding-top: 24px;
+                border-top: 1px solid #F1E7EC;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR KASIR -->
+    <aside class="sidebar">
+
+        <div class="logo">MINIMARKET</div>
+
+        <div class="profile">
+            <div class="profile-avatar">S</div>
+
+            <div class="profile-detail">
+                <h3>Sinta</h3>
+                <p>Kasir · K001</p>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <div class="menu-title">MENU KASIR</div>
+
+            <a href="dashboard-kasir.html">Dashboard</a>
+            <a href="data-produk.html">Data Produk</a>
+            <a href="data-pelanggan.html">Data Pelanggan</a>
+            <a href="transaksi.html" class="active">Transaksi</a>
+        </nav>
+
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Transaksi Penjualan</h1>
+            <span>Kasir Panel</span>
+        </header>
+
+        <section class="welcome">
+            <h2>Transaksi Baru</h2>
+            <p>
+                Silakan pilih pelanggan, masukkan produk yang dibeli,
+                kemudian lakukan pembayaran untuk menyelesaikan transaksi.
+            </p>
+        </section>
+
+        <!-- INFORMASI PELANGGAN -->
+        <section class="content-card">
+
+            <h2>Informasi Pelanggan</h2>
+
+            <div class="form-group">
+                <label for="nomorTelepon">Nomor Telepon Pelanggan</label>
+
+                <input
+                    type="tel"
+                    id="nomorTelepon"
+                    placeholder="Masukkan nomor telepon pelanggan"
+                >
+
+                <p class="payment-note">
+                    Masukkan nomor telepon untuk memeriksa apakah
+                    pelanggan terdaftar sebagai member.
+                    Kosongkan jika pelanggan umum.
+                </p>
+            </div>
+
+            <button type="button" class="primary-button">
+                Periksa Member
+            </button>
+
+            <div class="form-group" style="margin-top:20px;">
+                <label>Status Pelanggan</label>
+
+                <input
+                    type="text"
+                    value="Belum diperiksa"
+                    readonly
+                >
+            </div>
+
+        </section>
+
+        <!-- PILIH PRODUK -->
+        <section class="content-card">
+
+            <h2>Pilih Produk</h2>
+
+            <div class="form-group">
+                <label for="cariProduk">Cari Produk</label>
+
+                <input
+                    type="text"
+                    id="cariProduk"
+                    placeholder="Cari nama atau kode produk..."
+                >
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>ID Produk</th>
+                            <th>Nama Produk</th>
+                            <th>Harga</th>
+                            <th>Stok Tersedia</th>
+                            <th>Pilih</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td colspan="6" class="empty-data">
+                                Daftar produk akan ditampilkan
+                                setelah terhubung dengan backend Java.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- PRODUK YANG DIPILIH -->
+        <section class="content-card">
+
+            <h2>Produk yang Dipilih</h2>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Produk Terpilih</label>
+
+                    <input
+                        type="text"
+                        id="produkDipilih"
+                        placeholder="Pilih produk dari tabel di atas"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="jumlah">Jumlah Pembelian</label>
+
+                    <input
+                        type="number"
+                        id="jumlah"
+                        min="1"
+                        placeholder="Masukkan jumlah"
+                    >
+                </div>
+
+            </div>
+
+            <button type="button" class="primary-button">
+                Tambah ke Daftar Belanja
+            </button>
+
+        </section>
+
+        <!-- DAFTAR BELANJA -->
+        <section class="content-card">
+
+            <h2>Daftar Belanja</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>ID Produk</th>
+                            <th>Nama Produk</th>
+                            <th>Harga</th>
+                            <th>Jumlah</th>
+                            <th>Subtotal</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td colspan="7" class="empty-data">
+                                Belum ada produk dalam daftar belanja.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- RINGKASAN DAN METODE PEMBAYARAN -->
+        <section class="content-card checkout-card">
+            <div class="checkout-grid">
+<section class="payment-column summary-column">
+
+            <h2>Ringkasan Pembayaran</h2>
+
+            <div class="summary">
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>Rp0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Diskon Member</span>
+                    <span>Rp0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Pajak (10%)</span>
+                    <span>Rp0</span>
+                </div>
+
+                <div class="summary-row total">
+                    <span>Total Pembayaran</span>
+                    <span>Rp0</span>
+                </div>
+
+            </div>
+
+        </section>
+
+<!-- PEMBAYARAN -->
+        <section class="payment-column method-column">
+
+            <h2>Metode Pembayaran</h2>
+
+            <div class="payment-method">
+
+                <label>
+                    <input type="radio" name="metode" value="tunai">
+                    Tunai
+                </label>
+
+                <label>
+                    <input type="radio" name="metode" value="qris">
+                    QRIS
+                </label>
+
+            </div>
+
+            <div class="form-group" style="margin-top:20px;">
+                <label for="uang">Uang Dibayarkan (Tunai)</label>
+
+                <input
+                    type="number"
+                    id="uang"
+                    placeholder="Masukkan jumlah uang"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="referensi">Nomor Referensi QRIS</label>
+
+                <input
+                    type="text"
+                    id="referensi"
+                    placeholder="Masukkan nomor referensi QRIS"
+                >
+            </div>
+
+            <p class="payment-note">
+                Pembayaran Tunai memerlukan jumlah uang yang dibayarkan.
+                Pembayaran QRIS memerlukan nomor referensi.
+            </p>
+
+            <button type="button" class="primary-button">
+                Proses Pembayaran
+            </button>
+
+        </section>
+            </div>
+        </section>
+
+        <!-- NOTA TRANSAKSI -->
+        <section class="content-card receipt-card">
+
+            <h2>Nota Transaksi</h2>
+
+            <div class="receipt">
+
+                <div class="receipt-header">
+                    <h3>MINIMARKET</h3>
+                    <p>Nota Pembelian</p>
+                </div>
+
+                <div class="receipt-info">
+
+                    <div>
+                        <span>ID Transaksi</span>
+                        <span>-</span>
+                    </div>
+
+                    <div>
+                        <span>Tanggal</span>
+                        <span>-</span>
+                    </div>
+
+                    <div>
+                        <span>Kasir</span>
+                        <span>Sinta</span>
+                    </div>
+
+                    <div>
+                        <span>Pelanggan</span>
+                        <span>-</span>
+                    </div>
+
+                </div>
+
+                <table class="receipt-table">
+
+                    <thead>
+                        <tr>
+                            <th>Produk</th>
+                            <th>Qty</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td colspan="3" style="text-align:center;">
+                                Rincian produk akan ditampilkan
+                                setelah transaksi berhasil.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+                <div class="receipt-total">
+
+                    <div>
+                        <span>Subtotal</span>
+                        <span>Rp0</span>
+                    </div>
+
+                    <div>
+                        <span>Diskon</span>
+                        <span>Rp0</span>
+                    </div>
+
+                    <div>
+                        <span>Pajak</span>
+                        <span>Rp0</span>
+                    </div>
+
+                    <div class="grand-total">
+                        <span>Total</span>
+                        <span>Rp0</span>
+                    </div>
+
+                    <div>
+                        <span>Metode Pembayaran</span>
+                        <span>-</span>
+                    </div>
+
+                    <div>
+                        <span>Uang Dibayarkan</span>
+                        <span>Rp0</span>
+                    </div>
+
+                    <div>
+                        <span>Kembalian</span>
+                        <span>Rp0</span>
+                    </div>
+
+                </div>
+
+                <div class="receipt-footer">
+                    Terima kasih telah berbelanja!
+                    <br>
+                    Simpan nota ini sebagai bukti transaksi.
+                </div>
+
+            </div>
+
+            <div class="receipt-actions">
+                <button type="button" class="print-button">
+                    Cetak Nota
+                </button>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            Sistem Manajemen Minimarket
+        </footer>
+
+    </main>
+
+    <script src="js/transaksi.js"></script>
+</body>
+</html>

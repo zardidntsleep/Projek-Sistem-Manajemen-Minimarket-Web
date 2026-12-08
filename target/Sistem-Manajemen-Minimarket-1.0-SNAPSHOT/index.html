@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Sistem Manajemen Minimarket</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            background: linear-gradient(
+                135deg,
+                #F7F5DD 0%,
+                #F5D2FF 35%,
+                #E197A6 70%,
+                #DF2B6D 100%
+            );
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 42px 38px;
+            background: rgba(247, 245, 221, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(120, 35, 75, 0.15);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-header h1 {
+            color: #DF2B6D;
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: #A45D77;
+            font-size: 13px;
+        }
+
+        .login-header .divider {
+            width: 55px;
+            height: 4px;
+            background: #DF2B6D;
+            border-radius: 10px;
+            margin: 18px auto 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #8D5268;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #E197A6;
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: #713B52;
+            font-size: 13px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #DF2B6D;
+            box-shadow: 0 0 0 3px rgba(223, 43, 109, 0.12);
+        }
+
+        .form-group input::placeholder {
+            color: #C49AA9;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: #DF2B6D;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .login-button:hover {
+            background: #C91F5D;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(223, 43, 109, 0.25);
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #A45D77;
+            font-size: 11px;
+        }
+
+        .login-error {
+            display: none;
+            padding: 11px;
+            margin-bottom: 18px;
+            background: #FFE1E8;
+            color: #B4234D;
+            border-radius: 8px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 35px 25px;
+            }
+
+            .login-header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-header">
+            <h1>Minimarket Mikasa</h1>
+            <p>Sistem Manajemen Minimarket</p>
+            <div class="divider"></div>
+        </div>
+
+        <!-- PESAN ERROR -->
+        <div class="login-error" id="loginError">
+            Username atau password salah!
+        </div>
+
+        <!-- FORM LOGIN -->
+        <form action="login" method="POST">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Masukkan username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Masukkan password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-button">
+                Login
+            </button>
+
+        </form>
+
+        <div class="login-footer">
+            Selamat Datang!
+        </div>
+
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const error = params.get("error");
+
+        if (error === "gagal") {
+            document.getElementById("loginError").textContent =
+                "Username atau password salah!";
+            document.getElementById("loginError").style.display = "block";
+        } else if (error === "kosong") {
+            document.getElementById("loginError").textContent =
+                "Username dan password wajib diisi!";
+            document.getElementById("loginError").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>

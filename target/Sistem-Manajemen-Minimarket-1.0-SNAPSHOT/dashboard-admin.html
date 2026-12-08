@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Minimarket</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">MINIMARKET</div>
+
+        <div class="profile-card">
+            <div class="profile-avatar">A</div>
+            <div class="profile-detail">
+                <h3>Admin Utama</h3>
+                <span class="role">ADMIN</span>
+            </div>
+        </div>
+
+        <div class="profile-info">
+            <h4>PROFIL PENGGUNA</h4>
+
+            <div class="info-item">
+                <span>ID Pengguna</span>
+                <span>A001</span>
+            </div>
+
+            <div class="info-item">
+                <span>Nama</span>
+                <span>Admin Utama</span>
+            </div>
+
+            <div class="info-item">
+                <span>Username</span>
+                <span>admin</span>
+            </div>
+        </div>
+
+        <a href="logout" class="logout-button">Logout</a>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Dashboard</h1>
+            <span>Administrator Panel</span>
+        </header>
+
+        <section class="welcome">
+            <h2>Selamat Datang, Admin!</h2>
+            <p>
+                Selamat datang di Sistem Manajemen Minimarket.
+                <br>
+                Silakan pilih menu untuk mulai mengelola minimarket.
+            </p>
+        </section>
+
+        <section class="menu-section">
+
+            <h2 class="section-title">Menu Utama</h2>
+
+            <div class="menu-list">
+
+                <div class="menu-card">
+                    <h3>Manajemen Produk</h3>
+                    <p>
+                        Kelola data produk minimarket, termasuk
+                        menampilkan produk, menambahkan produk,
+                        mengubah harga, menambah stok, dan menghapus produk.
+                    </p>
+                    <a href="manajemen-produk.html">Buka Menu</a>
+                </div>
+
+                <div class="menu-card">
+                    <h3>Laporan Penjualan</h3>
+                    <p>
+                        Lihat laporan penjualan bulanan
+                        berdasarkan data transaksi minimarket.
+                    </p>
+                    <a href="laporan-penjualan.html">Buka Menu</a>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="footer">
+            Sistem Manajemen Minimarket
+        </footer>
+
+    </main>
+
+</body>
+</html>
