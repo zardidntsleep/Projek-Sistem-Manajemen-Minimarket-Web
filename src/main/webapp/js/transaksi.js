@@ -1,4 +1,5 @@
-/* 
+
+/*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/JavaScript.js to edit this template
  */
@@ -250,19 +251,47 @@
     // MEMERIKSA MEMBER
     checkMemberButton.addEventListener('click', () => {
 
-        const inputPhone = normalizePhone(phone.value);
+        const rawPhone = phone.value.trim();
 
-        if (!inputPhone) {
+        // Jika nomor kosong, gunakan pelanggan umum
+        if (!rawPhone) {
 
             customer = null;
-
             status.value = 'Pelanggan umum';
 
             renderCart();
-
             return;
         }
 
+        // Memastikan nomor hanya berisi angka
+        if (!/^[0-9]+$/.test(rawPhone)) {
+
+            customer = null;
+            status.value = 'Nomor tidak valid';
+
+            renderCart();
+
+            return showNotice(
+                'Nomor telepon hanya boleh berisi angka.'
+            );
+        }
+
+        // Memastikan panjang nomor 10 sampai 15 angka
+        if (rawPhone.length < 10 || rawPhone.length > 15) {
+
+            customer = null;
+            status.value = 'Nomor tidak valid';
+
+            renderCart();
+
+            return showNotice(
+                'Nomor telepon harus terdiri dari 10 sampai 15 angka.'
+            );
+        }
+
+        const inputPhone = normalizePhone(rawPhone);
+
+        // Mencari pelanggan berdasarkan nomor telepon
         customer = customers.find(item =>
             normalizePhone(item.telepon) === inputPhone
         ) || null;
