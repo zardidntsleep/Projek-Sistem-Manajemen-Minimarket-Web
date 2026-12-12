@@ -17,8 +17,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TunaiTest {
 
+    // 1. Menguji pembayaran berhasil dan mendapat kembalian
     @Test
-    public void testPembayaranTunaiBerhasil() throws PembayaranException {
+    public void testPembayaranBerhasil()
+            throws PembayaranException {
+
         Tunai tunai = new Tunai(50000);
 
         boolean hasil = tunai.bayar(30000);
@@ -27,19 +30,34 @@ public class TunaiTest {
         assertEquals(20000.0, tunai.getKembalian(), 0.001);
     }
 
+    // 2. Menguji pembayaran dengan uang kurang
     @Test
-    public void testPembayaranUangKurang() {
+    public void testUangPembayaranKurang() {
+
         Tunai tunai = new Tunai(20000);
 
         assertThrows(PembayaranException.class, () -> {
             tunai.bayar(30000);
         });
+    }
 
+    // 3. Menguji pembayaran dengan uang pas
+    @Test
+    public void testPembayaranUangPas()
+            throws PembayaranException {
+
+        Tunai tunai = new Tunai(30000);
+
+        boolean hasil = tunai.bayar(30000);
+
+        assertTrue(hasil);
         assertEquals(0.0, tunai.getKembalian(), 0.001);
     }
 
+    // 4. Menguji total pembayaran nol
     @Test
-    public void testPembayaranTotalNol() {
+    public void testTotalPembayaranNol() {
+
         Tunai tunai = new Tunai(50000);
 
         assertThrows(PembayaranException.class, () -> {
@@ -47,11 +65,41 @@ public class TunaiTest {
         });
     }
 
+    // 5. Menguji total pembayaran negatif
     @Test
-    public void testUangDibayarNegatif() {
-        assertThrows(IllegalArgumentException.class, () -> {
-            new Tunai(-10000);
+    public void testTotalPembayaranNegatif() {
+
+        Tunai tunai = new Tunai(50000);
+
+        assertThrows(PembayaranException.class, () -> {
+            tunai.bayar(-10000);
         });
     }
-}
 
+    // 6. Menguji uang pembayaran negatif
+    @Test
+    public void testUangPembayaranNegatif() {
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Tunai(-5000);
+        });
+    }
+
+    // 7. Menguji uang pembayaran NaN
+    @Test
+    public void testUangPembayaranNaN() {
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Tunai(Double.NaN);
+        });
+    }
+
+    // 8. Menguji nama metode pembayaran
+    @Test
+    public void testMetodePembayaran() {
+
+        Tunai tunai = new Tunai(50000);
+
+        assertEquals("Tunai", tunai.getMetodePembayaran());
+    }
+}

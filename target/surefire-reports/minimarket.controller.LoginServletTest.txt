@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: minimarket.controller.LoginServletTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.867 s -- in minimarket.controller.LoginServletTest
